@@ -365,6 +365,7 @@ a {
   border-color: var(--encre);
   font-weight: 600;
 }
+.noeud-0 small,
 .noeud-1 small {
   font-weight: 400;
 }
@@ -505,8 +506,13 @@ a {
     --recul: 1.5rem;
   }
   .arbre > .noeud {
+    flex-direction: column;
+    align-items: flex-start;
     width: 11rem;
     margin-top: 0.25rem;
+  }
+  .noeud-0 small {
+    margin-left: 0;
   }
   .noeud-1,
   .noeud-2 {

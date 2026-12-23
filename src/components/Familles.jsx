@@ -85,7 +85,10 @@ const Familles = () => {
           </button>
         </div>
         <div className="arbre">
-          <p className="noeud noeud-0">Famille Mame Maram Diallo</p>
+          <p className="noeud noeud-0">
+            <span className="noeud-nom">Mame Maram Diallo</span>
+            <small>{racines.length} enfants</small>
+          </p>
           <ul>
             {racines.map((personne) => (
               <Branche
