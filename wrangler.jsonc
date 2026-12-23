@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "mame-maram-diallo",
+  "main": "./api/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Sans ces règles, /api ouvert dans un navigateur renverrait index.html.
+    "run_worker_first": ["/api", "/api/*"]
+  }
+}

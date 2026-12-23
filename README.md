@@ -1,16 +1,35 @@
-# React + Vite
+# Mame Maram Diallo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site de la famille Mame Maram Diallo (React + Vite), avec une API de recherche généalogique.
 
-Currently, two official plugins are available:
+```
+npm install
+npm run dev      # site et API sur http://localhost:5173
+npm test         # tests de l'API
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## API
 
-## React Compiler
+En lecture seule, réponses en JSON, sans authentification.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Route | Rôle |
+|---|---|
+| `GET /api` | Liste des routes et paramètres |
+| `GET /api/recherche?q=diop` | Recherche dans les familles et les personnes |
+| `GET /api/familles` | Toutes les familles (filtre : `q`) |
+| `GET /api/familles/{id}` | Une famille, ses enfants et ses sous-familles |
+| `GET /api/familles/{id}/membres?q=fatou` | Recherche dans une famille, descendants compris |
+| `GET /api/personnes` | Toutes les personnes (filtre : `q`) |
+| `GET /api/personnes/{id}` | Parent, enfants, frères et sœurs |
+| `GET /api/statistiques` | Chiffres clés |
 
-## Expanding the ESLint configuration
+Paramètres des listes : `q`, `exact=true` (exclut les orthographes proches), `page`,
+`limite` (50 par défaut, 200 au maximum), et `generation` (1 à 3) pour les personnes et les membres.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+La recherche ignore accents et majuscules. Une orthographe à une lettre près est
+acceptée et signalée par `"approximatif": true`.
+
+## Modifier les familles
+
+Les données sont dans `src/famillesData.js`, utilisé par le site et par l'API.
+Les identifiants viennent des noms : corriger un nom change son URL dans l'API.
