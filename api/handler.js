@@ -3,7 +3,7 @@ import {
   membres,
   normaliser,
   scorePersonne,
-} from "./genealogie.js";
+} from "../src/genealogie.js";
 
 const LIMITE_DEFAUT = 50;
 const LIMITE_MAX = 200;

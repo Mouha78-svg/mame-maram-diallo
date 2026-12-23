@@ -1,19 +1,19 @@
 const Tour = ({ image, date, title, info }) => {
   return (
-    <div>
-      <article className="tour-card">
-        <div className="tour-img-container">
-          <img src={image} className="tour-img" alt={title} />
-          <p className="tour-date">{date}</p>
-        </div>
-        <div className="tour-info">
-          <div className="tour-title">
-            <h4>{title}</h4>
-          </div>
-          <p>{info}</p>
-        </div>
-      </article>
-    </div>
+    <article className="tour">
+      <img
+        src={image}
+        width="1280"
+        height="720"
+        loading="lazy"
+        alt=""
+      />
+      <div>
+        <h3>{title}</h3>
+        <p className="tour-date">{date}</p>
+        <p>{info}</p>
+      </div>
+    </article>
   );
 };
 

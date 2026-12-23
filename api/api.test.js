@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { familles, sousFilsAbdouNdiaye } from "../src/famillesData.js";
-import { construire } from "./genealogie.js";
+import { construire } from "../src/genealogie.js";
 import { traiterRequete } from "./handler.js";
 import worker from "./worker.js";
 

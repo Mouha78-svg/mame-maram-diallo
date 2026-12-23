@@ -1,67 +1,36 @@
+import { pageLinks, socialLinks } from "../data";
+
 const Footer = () => {
   return (
-    <div>
-      <footer className="section footer">
-        <ul className="footer-links">
-          <li>
-            <a href="#home" className="footer-link">
-              home
-            </a>
-          </li>
-          <li>
-            <a href="#about" className="footer-link">
-              about
-            </a>
-          </li>
-          <li>
-            <a href="#services" className="footer-link">
-              services
-            </a>
-          </li>
-          <li>
-            <a href="#featured" className="footer-link">
-              actualités
-            </a>
-          </li>
+    <footer className="footer">
+      <div className="section-center">
+        <ul className="footer-liens">
+          {pageLinks.map((link) => (
+            <li key={link.id}>
+              <a href={link.href}>{link.text}</a>
+            </li>
+          ))}
         </ul>
-        <ul className="footer-icons">
-          <li>
-            <a
-              href="https://www.twitter.com"
-              target="_blank"
-              className="footer-icon"
-              rel="noreferrer"
-            >
-              <i className="fab fa-facebook"></i>
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://www.twitter.com"
-              target="_blank"
-              className="footer-icon"
-              rel="noreferrer"
-            >
-              <i className="fab fa-twitter"></i>
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://www.twitter.com"
-              target="_blank"
-              className="footer-icon"
-              rel="noreferrer"
-            >
-              <i className="fab fa-whatsapp"></i>
-            </a>
-          </li>
+        <ul className="footer-liens">
+          {socialLinks.map((link) => (
+            <li key={link.id}>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={link.nom}
+              >
+                <i className={link.icon} aria-hidden="true"></i>
+              </a>
+            </li>
+          ))}
         </ul>
-        <p className="copyright">
-          copyright &copy; Famille Mame Maram Diallo
-          <span>{new Date().getFullYear()}</span> Tous droits réservés.
+        <p>
+          © {new Date().getFullYear()} Famille Mame Maram Diallo. Tous droits
+          réservés.
         </p>
-      </footer>
-    </div>
+      </div>
+    </footer>
   );
 };
 

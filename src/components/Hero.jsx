@@ -1,16 +1,33 @@
+import photo from "../assets/maram-herro.jpeg";
+
 const Hero = () => {
   return (
-    <div>
-      <section className="hero" id="home">
-        <div className="hero-banner">
-          <h1>mame maram Diallo</h1>
-          <p>Retrouvaille de la famille de Mame Maram DIALLO.</p>
-          <a href="#tours" className="btn hero-btn">
-            explorer maintenants
-          </a>
+    <section className="hero" id="home">
+      <div className="section-center hero-texte">
+        <h1>
+          La famille <span>Mame Maram Diallo</span>
+        </h1>
+        <div>
+          <p>Trois générations, un arbre et des retrouvailles chaque année.</p>
+          <div className="hero-actions">
+            <a href="#recherche" className="btn">
+              Chercher un parent
+            </a>
+            <a href="#famille" className="lien">
+              Voir l'arbre
+            </a>
+          </div>
         </div>
-      </section>
-    </div>
+      </div>
+      <img
+        src={photo}
+        className="hero-photo"
+        width="1280"
+        height="720"
+        fetchPriority="high"
+        alt="Des membres de la famille assis sous une tente lors d'une réunion"
+      />
+    </section>
   );
 };
 

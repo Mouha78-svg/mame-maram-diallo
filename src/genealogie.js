@@ -1,4 +1,4 @@
-import { familles, sousFilsAbdouNdiaye } from "../src/famillesData.js";
+import { familles, sousFilsAbdouNdiaye } from "./famillesData.js";
 
 // Texte affiché sur le site quand une personne n'a pas d'enfant : ce n'est pas un nom.
 const SANS_ENFANT = "Sans fils";

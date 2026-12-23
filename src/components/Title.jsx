@@ -1,13 +1,3 @@
-const Title = ({ title, subTitle }) => {
-  return (
-    <div>
-      <div className="section-title">
-        <h2>
-          {title} <span>{subTitle}</span>
-        </h2>
-      </div>
-    </div>
-  );
-};
+const Title = ({ children }) => <h2 className="section-title">{children}</h2>;
 
 export default Title;
