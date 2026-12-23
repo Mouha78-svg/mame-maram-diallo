@@ -1,62 +1,102 @@
+import { useState } from "react";
 import { genealogie } from "../genealogie";
 import Title from "./Title";
 
-const racines = genealogie.familles.filter((famille) => !famille.parente);
+const racines = genealogie.familles
+  .filter((famille) => !famille.parente)
+  .map((famille) => famille.chef);
 
-const Noms = ({ personnes }) => (
-  <ul className="noms">
-    {personnes.map((personne) => (
-      <li key={personne.id}>{personne.nom}</li>
-    ))}
-  </ul>
-);
+const enfantsDe = (personne) => personne.famille?.enfants ?? [];
 
-const Branche = ({ famille }) => {
-  const avecEnfants = famille.enfants.filter((e) => e.famille?.enfants.length);
-  const sansEnfants = famille.enfants.filter((e) => !avecEnfants.includes(e));
+const idsOuvrables = genealogie.personnes
+  .filter((personne) => enfantsDe(personne).length > 0)
+  .map((personne) => personne.id);
 
-  if (avecEnfants.length === 0) {
+const Branche = ({ personne, ouvertes, basculer }) => {
+  const enfants = enfantsDe(personne);
+  const ouverte = ouvertes.has(personne.id);
+  const classe = `noeud noeud-${personne.generation}`;
+
+  if (enfants.length === 0) {
     return (
-      <article className="branche">
-        <h3>{famille.chef.nom}</h3>
-        {sansEnfants.length > 0 ? (
-          <Noms personnes={sansEnfants} />
-        ) : (
-          <p>Sans enfant</p>
-        )}
-      </article>
+      <li>
+        <span className={classe}>
+          <span className="noeud-nom">{personne.nom}</span>
+          {personne.generation === 1 && <small>Sans enfant</small>}
+        </span>
+      </li>
     );
   }
 
   return (
-    <article className="branche branche-grande">
-      <h3>{famille.chef.nom}</h3>
-      <p>Ses enfants et leurs familles</p>
-      <div className="sous-branches">
-        {avecEnfants.map((enfant) => (
-          <section key={enfant.id} className="sous-branche">
-            <h4>{enfant.nom}</h4>
-            <Noms personnes={enfant.famille.enfants} />
-          </section>
-        ))}
-        {sansEnfants.map((enfant) => (
-          <section key={enfant.id} className="sous-branche">
-            <h4>{enfant.nom}</h4>
-          </section>
-        ))}
-      </div>
-    </article>
+    <li>
+      <button
+        type="button"
+        className={`${classe} noeud-parent`}
+        aria-expanded={ouverte}
+        onClick={() => basculer(personne.id)}
+      >
+        <span className="noeud-nom">{personne.nom}</span>
+        <small>
+          {enfants.length} {enfants.length > 1 ? "enfants" : "enfant"}
+        </small>
+        <span className="noeud-signe" aria-hidden="true">
+          {ouverte ? "−" : "+"}
+        </span>
+      </button>
+      {ouverte && (
+        <ul>
+          {enfants.map((enfant) => (
+            <Branche
+              key={enfant.id}
+              personne={enfant}
+              ouvertes={ouvertes}
+              basculer={basculer}
+            />
+          ))}
+        </ul>
+      )}
+    </li>
   );
 };
 
 const Familles = () => {
+  const [ouvertes, setOuvertes] = useState(() => new Set(["abdou-ndiaye"]));
+  const toutOuvert = ouvertes.size === idsOuvrables.length;
+
+  const basculer = (id) => {
+    const suivantes = new Set(ouvertes);
+    if (!suivantes.delete(id)) suivantes.add(id);
+    setOuvertes(suivantes);
+  };
+
   return (
     <section className="section" id="famille">
       <div className="section-center">
-        <Title>Arbre généalogique</Title>
-        {racines.map((famille) => (
-          <Branche key={famille.id} famille={famille} />
-        ))}
+        <div className="arbre-tete">
+          <Title>Arbre généalogique</Title>
+          <p>Touchez un nom pour voir ses enfants.</p>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setOuvertes(new Set(toutOuvert ? [] : idsOuvrables))}
+          >
+            {toutOuvert ? "Fermer tout l'arbre" : "Ouvrir tout l'arbre"}
+          </button>
+        </div>
+        <div className="arbre">
+          <p className="noeud noeud-0">Famille Mame Maram Diallo</p>
+          <ul>
+            {racines.map((personne) => (
+              <Branche
+                key={personne.id}
+                personne={personne}
+                ouvertes={ouvertes}
+                basculer={basculer}
+              />
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -280,46 +280,117 @@ a {
   cursor: pointer;
 }
 
-/* Arbre */
-.branche {
-  display: grid;
-  gap: 0.5rem 2rem;
-  padding: 1.5rem 0;
+/* Arbre : indenté sur petit écran, de gauche à droite sur grand écran */
+.arbre-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-bottom: 2.5rem;
 }
-.branche h3,
-.noms,
-.sous-branche h4 {
+.arbre-tete .section-title {
+  flex-basis: 100%;
+  max-width: none;
+  margin-bottom: 0;
+}
+.arbre-tete .btn {
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.arbre {
+  --trait: 2px solid #7fa09d;
+  --recul: 1rem; /* longueur d'un trait horizontal */
+  --axe: 1.75rem; /* milieu d'un nœud d'une ligne, marge comprise */
+}
+.arbre ul {
+  margin-left: calc(var(--recul) * 2);
+}
+.arbre li {
+  position: relative;
+  padding: 0.25rem 0;
+}
+.arbre li::before,
+.arbre li::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--recul) * -1);
+}
+.arbre li::before {
+  top: var(--axe);
+  width: var(--recul);
+  border-top: var(--trait);
+}
+.arbre li::after {
+  top: 0;
+  bottom: 0;
+  border-left: var(--trait);
+}
+.arbre li:last-child::after {
+  bottom: auto;
+  height: var(--axe);
+}
+.noeud {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-height: 3rem;
+  padding: 0.375rem 1rem;
+  color: var(--encre);
+  background: #fff;
+  border: 2px solid var(--filet);
+  border-radius: 0.375rem;
+  font: inherit;
+  line-height: 1.25;
+  text-align: left;
+}
+.noeud-nom {
   text-transform: capitalize;
 }
-.noms {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
-  gap: 0.25rem 1rem;
+.noeud small {
+  margin-left: auto;
+  font-size: 0.875rem;
+  white-space: nowrap;
 }
-.branche-grande {
-  margin: 1.5rem 0;
-  padding: clamp(2rem, 5vw, 4.5rem) 0;
-  color: #d5e5e3;
-  background: var(--encre);
-  /* Fond en pleine largeur sans créer de défilement horizontal */
-  box-shadow: 0 0 0 100vmax var(--encre);
-  clip-path: inset(0 -100vmax);
+.noeud-0 {
+  color: var(--encre);
+  background: var(--jaune);
+  border-color: var(--jaune);
+  font-weight: 600;
 }
-.branche-grande h3 {
+.noeud-1 {
   color: #fff;
-  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  background: var(--encre);
+  border-color: var(--encre);
+  font-weight: 600;
 }
-.sous-branches {
-  margin-top: 1.5rem;
+.noeud-1 small {
+  font-weight: 400;
 }
-.sous-branche {
-  break-inside: avoid;
-  padding-bottom: 2.25rem;
+.noeud-2 {
+  background: var(--teinte);
+  border-color: var(--teinte);
 }
-.sous-branche h4 {
-  margin-bottom: 0.625rem;
-  color: var(--jaune);
-  font-size: 1.1875rem;
+.noeud-2.noeud-parent {
+  border-color: var(--encre);
+  font-weight: 600;
+}
+.noeud-2 small {
+  font-weight: 400;
+}
+.noeud-parent {
+  cursor: pointer;
+}
+.noeud-parent:hover .noeud-nom {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.noeud-signe {
+  width: 1ch;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1;
 }
 
 /* Services */
@@ -381,24 +452,10 @@ a {
 .footer i {
   font-size: 1.375rem;
 }
-.branche-grande :focus-visible,
 .footer :focus-visible {
   outline-color: var(--jaune);
 }
 
-@media (min-width: 600px) {
-  .branche:not(.branche-grande) {
-    grid-template-columns: 1fr 2fr;
-  }
-  .branche:not(.branche-grande) .noms {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 2rem;
-  }
-  .sous-branches {
-    columns: 2;
-    column-gap: 2rem;
-  }
-}
 @media (min-width: 800px) {
   h1 {
     font-size: clamp(3rem, 6.3vw, 6rem);
@@ -438,9 +495,47 @@ a {
     gap: clamp(2rem, 4vw, 4rem);
   }
 }
-@media (min-width: 1100px) {
-  .sous-branches {
-    columns: 4;
+@media (min-width: 1280px) {
+  .arbre,
+  .arbre li {
+    display: flex;
+    align-items: flex-start;
+  }
+  .arbre {
+    --recul: 1.5rem;
+  }
+  .arbre > .noeud {
+    width: 11rem;
+    margin-top: 0.25rem;
+  }
+  .noeud-1,
+  .noeud-2 {
+    width: 17rem;
+  }
+  .noeud {
+    flex: none;
+  }
+  .arbre ul {
+    position: relative;
+    margin-top: -0.25rem;
+  }
+  .arbre > ul {
+    margin-top: 0;
+  }
+  /* Trait qui part du parent vers ses enfants */
+  .arbre ul::before {
+    content: "";
+    position: absolute;
+    top: var(--axe);
+    left: calc(var(--recul) * -2);
+    width: var(--recul);
+    border-top: var(--trait);
+  }
+  .arbre li:first-child::after {
+    top: var(--axe);
+  }
+  .arbre li:first-child:last-child::after {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
