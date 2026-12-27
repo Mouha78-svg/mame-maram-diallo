@@ -22,7 +22,7 @@ const Branche = ({ personne, ouvertes, basculer }) => {
       <li>
         <span className={classe}>
           <span className="noeud-nom">{personne.nom}</span>
-          {personne.generation === 1 && <small>Sans enfant</small>}
+          {personne.famille && <small>Sans enfant</small>}
         </span>
       </li>
     );

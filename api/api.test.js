@@ -14,11 +14,16 @@ const ids = (corps) => corps.resultats.map((r) => r.id);
 
 test("toutes les familles et toutes les personnes du site sont présentes", async () => {
   const { corps } = await appeler("/api/statistiques");
+  const nomsDe = (fils) =>
+    fils.flatMap((e) => (e.fils ? [e.nom, ...nomsDe(e.fils)] : [e]));
+  const compterFamilles = (fils) =>
+    fils.reduce((n, e) => n + (e.fils ? 1 + compterFamilles(e.fils) : 0), 0);
+  const imbriquees = familles.reduce((n, f) => n + compterFamilles(f.fils), 0);
   const noms = [
-    ...familles.flatMap((f) => [f.parentName, ...f.fils]),
+    ...familles.flatMap((f) => [f.parentName, ...nomsDe(f.fils)]),
     ...sousFilsAbdouNdiaye.flatMap((f) => f.sousFils),
   ].filter((nom) => nom !== "Sans fils");
-  assert.equal(corps.nombreFamilles, familles.length + sousFilsAbdouNdiaye.length);
+  assert.equal(corps.nombreFamilles, familles.length + sousFilsAbdouNdiaye.length + imbriquees);
   assert.equal(corps.nombrePersonnes, noms.length);
 });
 
@@ -75,6 +80,17 @@ test("les homonymes ne sont pas confondus", async () => {
   const { corps } = await appeler("/api/personnes/atou-ndiaye--abdou-ndiaye");
   assert.equal(corps.parent.id, "atou-ndiaye");
   assert.equal(corps.nombreEnfants, 0);
+});
+
+test("la descendance de Binta Ba est complète", async () => {
+  const { corps } = await appeler("/api/familles/binta-ba");
+  assert.deepEqual(
+    corps.enfants.map((e) => [e.nom, e.nombreEnfants]),
+    [["Ib Fall", 0], ["Anna Ndiaye", 1], ["Mareme Ndiaye", 7], ["Rougui Ndiaye", 10]],
+  );
+  assert.equal(corps.nombreMembres, 24);
+  const ngone = await appeler("/api/personnes?q=ngone&generation=4");
+  assert.equal(ngone.corps.resultats[0].parent.nom, "Seynabou Lo");
 });
 
 test("Dado relie ses deux orthographes, son parent et ses enfants", async () => {

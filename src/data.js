@@ -1,6 +1,7 @@
 import tour1 from "./assets/actu-1.jpeg";
 import tour2 from "./assets/maram-herro.jpeg";
 export const pageLinks = [
+  { id: 6, href: "#rencontre", text: "Hommage" },
   { id: 1, href: "#about", text: "La famille" },
   { id: 2, href: "#recherche", text: "Recherche" },
   { id: 3, href: "#famille", text: "Arbre" },
@@ -31,6 +32,26 @@ export const services = [
     sousTitre: "La base de la confiance",
     text: "Parce que la gestion de l'argent familial exige une confiance absolue, nous nous engageons à une transparence totale sur l'utilisation de chaque centime récolté dans la caisse. Un bilan comptable clair et détaillé sera présenté systématiquement à chaque réunion, accompagné des justificatifs pour toutes les dépenses effectuées ou prévues. Chaque membre aura un droit de regard permanent sur les comptes, nous assurant ainsi que les fonds servent exclusivement aux intérêts de notre famille, sans aucune zone d'ombre.",
   },
+];
+
+export const programme = [
+  { heure: "10h – 10h30", titre: "Arrivée et mise en place" },
+  { heure: "11h", titre: "Kamil et prières" },
+  { heure: "12h10", titre: "Mise en place du bureau de séance" },
+  {
+    heure: "12h30 – 14h",
+    titre: "Hommage et témoignages à Awa Gueye",
+    details:
+      "Présentation des familles Mame Marame et Binta, puis rapport moral : rappel des objectifs de l'ADMM, difficultés rencontrées et échanges.",
+  },
+  { heure: "14h – 15h", titre: "Pause, prière et déjeuner" },
+  {
+    heure: "15h",
+    titre: "Assemblée générale : bilan général 2026",
+    details:
+      "Bilans des financements, des activités et actions sociales, de l'organisation et de la trésorerie. Discussion sur la réorganisation des tours mensuels et adoption par l'AG.",
+  },
+  { heure: "17h30", titre: "Organisation des tours 2027" },
 ];
 
 export const tours = [

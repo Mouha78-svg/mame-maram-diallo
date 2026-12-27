@@ -202,7 +202,7 @@ const accueil = () => ({
   parametres: {
     q: "Nom recherché, sans tenir compte des accents ni des majuscules",
     exact: "true pour exclure les orthographes proches",
-    generation: "Personnes et membres : 1, 2 ou 3",
+    generation: "Personnes et membres : 1 à 4",
     page: "Numéro de page (listes)",
     limite: `Résultats par page (listes), ${LIMITE_DEFAUT} par défaut, ${LIMITE_MAX} au maximum`,
   },

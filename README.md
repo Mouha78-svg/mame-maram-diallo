@@ -24,7 +24,7 @@ En lecture seule, réponses en JSON, sans authentification.
 | `GET /api/statistiques` | Chiffres clés |
 
 Paramètres des listes : `q`, `exact=true` (exclut les orthographes proches), `page`,
-`limite` (50 par défaut, 200 au maximum), et `generation` (1 à 3) pour les personnes et les membres.
+`limite` (50 par défaut, 200 au maximum), et `generation` (1 à 4) pour les personnes et les membres.
 
 La recherche ignore accents et majuscules. Une orthographe à une lettre près est
 acceptée et signalée par `"approximatif": true`.
@@ -32,4 +32,5 @@ acceptée et signalée par `"approximatif": true`.
 ## Modifier les familles
 
 Les données sont dans `src/famillesData.js`, utilisé par le site et par l'API.
+Un enfant s'écrit `"Nom"`, ou `{ nom: "Nom", fils: [...] }` si ses propres enfants sont connus.
 Les identifiants viennent des noms : corriger un nom change son URL dans l'API.

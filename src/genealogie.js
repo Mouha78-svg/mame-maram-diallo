@@ -31,7 +31,9 @@ export function construire(racines, sousFamilles) {
     return personne;
   };
 
-  const ajouterFamille = (chef, noms) => {
+  const sousFamillesReliees = new Set();
+
+  const ajouterFamille = (chef, fils) => {
     const famille = {
       id: chef.id,
       nom: `Famille ${chef.nom}`,
@@ -42,9 +44,10 @@ export function construire(racines, sousFamilles) {
     chef.famille = famille;
     listeFamilles.push(famille);
 
-    for (const nomListe of noms) {
+    for (const entree of fils) {
+      const nomListe = entree.nom ?? entree;
       if (nomListe === SANS_ENFANT) continue;
-      // Seuls les enfants d'Abdou Ndiaye ont leur propre famille dans les données.
+      // La liste séparée des sous-familles ne concerne que les enfants d'Abdou Ndiaye.
       // Ailleurs, un même nom désigne un homonyme (ex. Abdou Ndiaye, enfant d'Atou).
       const nomChef = AUTRES_ECRITURES[nomListe] ?? nomListe;
       const sous =
@@ -63,7 +66,12 @@ export function construire(racines, sousFamilles) {
         famille: null,
       });
       famille.enfants.push(enfant);
-      if (sous) ajouterFamille(enfant, sous.sousFils);
+      if (sous) {
+        sousFamillesReliees.add(sous);
+        ajouterFamille(enfant, sous.sousFils);
+      } else if (entree.fils) {
+        ajouterFamille(enfant, entree.fils);
+      }
     }
     return famille;
   };
@@ -80,10 +88,10 @@ export function construire(racines, sousFamilles) {
     ajouterFamille(chef, fils);
   }
 
-  const attendues = racines.length + sousFamilles.length;
-  if (listeFamilles.length !== attendues) {
+  const orphelines = sousFamilles.length - sousFamillesReliees.size;
+  if (orphelines > 0) {
     throw new Error(
-      `${attendues - listeFamilles.length} sous-famille(s) sans parent correspondant`,
+      `${orphelines} sous-famille(s) sans parent correspondant`,
     );
   }
 

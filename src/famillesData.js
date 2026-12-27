@@ -1,8 +1,42 @@
+// Un enfant est un nom, ou { nom, fils } quand ses propres enfants sont connus.
 export const familles = [
   {
     id: 1,
     parentName: "Binta Ba",
-    fils: ["Anna ndiaye", "Mareme ndiaye", "Rougui ndiaye"],
+    fils: [
+      { nom: "Ib Fall", fils: ["Sans fils"] },
+      {
+        nom: "Anna Ndiaye",
+        fils: [{ nom: "Seynabou Lo", fils: ["Ngoné Ndiaye"] }],
+      },
+      {
+        nom: "Mareme Ndiaye",
+        fils: [
+          "Bakary Gueye",
+          "Codou Gueye",
+          "Awa Gueye",
+          "Ndeye Binta Gueye",
+          "Baye Malick Gueye",
+          "Mame Fama Gueye",
+          "Amadou Gueye Thiat",
+        ],
+      },
+      {
+        nom: "Rougui Ndiaye",
+        fils: [
+          "Amet Fall",
+          "Tacko Diop",
+          "Daye Diop",
+          "Samba Diop",
+          "Youssou Diop",
+          "Oulimata Ndiaye",
+          "Fatou Ndiaye",
+          "Almamy Ndiaye",
+          "Pédre Ndiaye",
+          "Lamine Ndiaye",
+        ],
+      },
+    ],
   },
   { id: 2, parentName: "Haw Penda", fils: ["Sans fils"] },
   { id: 3, parentName: "Fatma Diallo", fils: ["Sans fils"] },

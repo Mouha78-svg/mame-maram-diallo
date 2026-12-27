@@ -8,7 +8,7 @@ const Hero = () => {
           La famille <span>Mame Maram Diallo</span>
         </h1>
         <div>
-          <p>Quatre générations, un arbre et des retrouvailles chaque année.</p>
+          <p>Cinq générations, un arbre et des retrouvailles chaque année.</p>
           <div className="hero-actions">
             <a href="#recherche" className="btn">
               Chercher un parent
