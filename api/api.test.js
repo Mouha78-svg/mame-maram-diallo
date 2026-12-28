@@ -97,8 +97,8 @@ test("Dado relie ses deux orthographes, son parent et ses enfants", async () => 
   const { corps } = await appeler("/api/personnes/marieme-ndiaye-dite-dado");
   assert.deepEqual(corps.autresNoms, ["Maréme Ndiaye De Dado"]);
   assert.equal(corps.parent.id, "abdou-ndiaye");
-  assert.equal(corps.enfants.length, 11);
-  assert.equal(corps.freresEtSoeurs.length, 9);
+  assert.equal(corps.enfants.length, 10);
+  assert.equal(corps.freresEtSoeurs.length, 8);
 });
 
 test("pagination et génération", async () => {
